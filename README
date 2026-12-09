@@ -1,0 +1,52 @@
+Asthetic Spectral analyser programed in c
+
+# Speana
+
+A minimal, black-background Windows desktop spectrum visualizer written in C.
+Speana listens to the default desktop playback device using Windows WASAPI
+loopback capture; it does not record or save audio.
+
+## Build
+
+On Windows with CMake and the Visual Studio C compiler installed:
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release
+```
+
+Run `build\Release\speana.exe`.
+
+## Controls
+
+- Choose **Bars**, **Mirror**, **Horiz. Mirror**, **Line**, or **Images**.
+- Edit the frequency in Hz above any bar to tune its analyzed band.
+- Choose two colors and select a solid fill or a vertical/horizontal gradient.
+- In **Images** mode, add up to eight BMP, JPEG, or GIF images. The displayed
+  image follows the dominant desktop-audio frequency.
+
+The app requires Windows and an available default playback device. Audio
+capture failures are shown in the window status.
+
+## Linux terminal version
+
+The separate `speana-linux.c` program captures desktop playback through the
+PulseAudio interface (also provided by PipeWire's PulseAudio compatibility
+server). On Debian or Ubuntu, install the build dependencies:
+
+```sh
+sudo apt install build-essential pkg-config libpulse-dev
+make -f Makefile.linux
+./speana-linux
+```
+
+By default, it records from the default desktop monitor source. If that alias
+is unavailable, list sources with `pactl list short sources` and pass one with
+`--source SOURCE_NAME`. `PULSE_SOURCE` can also select the source.
+
+Keys: `1` bars, `2` vertical mirror, `3` horizontal mirror, `4` line, `5` image
+mode; `[`/`]` select a band and `f` changes its frequency; `c`/`C` set the two
+colors as `#RRGGBB`; `g` cycles solid, vertical gradient, and horizontal
+gradient; `q` quits. CLI options can set bands, mode, colors, and gradient.
+Image mode accepts up to eight PPM (`P3` or `P6`) files via repeated
+`--image FILE.ppm` options; images switch according to the dominant frequency.

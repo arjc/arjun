@@ -1,0 +1,17 @@
+CC ?= cc
+PKG_CONFIG ?= pkg-config
+CFLAGS ?= -O2 -Wall -Wextra -Wpedantic
+CPPFLAGS += -D_DEFAULT_SOURCE
+PULSE_CFLAGS := $(shell $(PKG_CONFIG) --cflags libpulse-simple)
+PULSE_LIBS := $(shell $(PKG_CONFIG) --libs libpulse-simple)
+
+.PHONY: all clean
+
+all: speana-linux
+
+speana-linux: speana-linux.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(PULSE_CFLAGS) -std=c11 \
+		-o $@ $< $(LDFLAGS) $(PULSE_LIBS) -lm
+
+clean:
+	rm -f speana-linux
